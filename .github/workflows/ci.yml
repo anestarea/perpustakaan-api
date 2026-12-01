@@ -1,0 +1,37 @@
+# ============================================================
+# CI (Continuous Integration) - GitHub Actions
+# ============================================================
+# Setiap kali kode di-push ke GitHub, workflow ini OTOMATIS:
+#   1. menyalin kode ke server Ubuntu milik GitHub,
+#   2. memasang Python 3.12 + semua dependensi,
+#   3. menjalankan seluruh test pytest.
+#
+# Jika ada test gagal, commit diberi tanda X merah -> kode
+# rusak terdeteksi SEBELUM dosen/driver lain melihatnya.
+# Hasilnya tampil sebagai "badge" di README.md.
+# ============================================================
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tes:
+    name: Jalankan pytest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode dari repositori
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang dependensi
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Jalankan seluruh test
+        run: pytest -v
