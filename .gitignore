@@ -1,0 +1,15 @@
+# Bytecode Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# File sistem / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Log
+*.log
