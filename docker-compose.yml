@@ -1,0 +1,29 @@
+# ============================================================
+# Docker Compose - API Perpustakaan (edisi expert)
+# Jalankan aplikasi dengan SATU perintah: docker compose up
+#
+# Nilai tambah compose di sini:
+#   - environment : mengubah perilaku app TANPA mengubah kode
+#   - healthcheck : Docker memantau apakah app masih hidup
+#   - restart     : otomatis hidup lagi bila app crash
+#
+# Bila nanti ditambah database (mis. PostgreSQL), cukup tambah
+# service "db" di bawah - di situlah kekuatan compose.
+# ============================================================
+services:
+  app:
+    build: .                      # build image dari Dockerfile di folder ini
+    container_name: api-perpustakaan
+    ports:
+      - "8000:8000"               # format: port-komputer:port-container
+    environment:
+      NAMA_APLIKASI: "API Perpustakaan"
+      ISI_DATA_CONTOH: "true"     # ganti "false" untuk mulai tanpa data contoh
+      DEBUG: "false"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
