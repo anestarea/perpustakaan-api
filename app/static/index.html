@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Perpustakaan — Antarmuka Web</title>
+<style>
+  /* ============ RESET & VARIABEL ============ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --utama: #4f46e5;
+    --utama-tua: #3730a3;
+    --latar: #f1f5f9;
+    --kartu: #ffffff;
+    --teks: #0f172a;
+    --teks-lembut: #64748b;
+    --garis: #e2e8f0;
+    --hijau: #059669;
+    --merah: #dc2626;
+    --kuning: #d97706;
+    --radius: 12px;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.5;
+  }
+
+  /* ============ HEADER ============ */
+  header {
+    background: linear-gradient(135deg, var(--utama-tua), var(--utama));
+    color: #fff;
+    padding: 28px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 { font-size: 1.5rem; font-weight: 700; }
+  header p  { opacity: .85; font-size: .9rem; }
+  .pil-status {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .85rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .pil-status .titik {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #4ade80; animation: berkedip 1.6s infinite;
+  }
+  .pil-status.mati .titik { background: #f87171; animation: none; }
+  @keyframes berkedip { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+
+  /* ============ LAYOUT ============ */
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
+  .kartu {
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  }
+  .kartu h2 {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ============ KARTU STATISTIK ============ */
+  .grid-stat {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: var(--radius);
+    padding: 16px;
+    border-left: 4px solid var(--utama);
+  }
+  .stat .angka { font-size: 1.7rem; font-weight: 800; }
+  .stat .label { color: var(--teks-lembut); font-size: .85rem; }
+
+  /* ============ KONTROL ============ */
+  .kontrol {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .kontrol input[type="text"], .kontrol select, form input, form select {
+    padding: 9px 12px;
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    font-size: .9rem;
+    background: #fff;
+    color: var(--teks);
+  }
+  .kontrol input[type="text"] { flex: 1; min-width: 180px; }
+  .kontrol label { font-size: .78rem; color: var(--teks-lembut); display: block; margin-bottom: 3px; }
+
+  /* ============ TOMBOL ============ */
+  .tombol {
+    border: none; cursor: pointer;
+    padding: 9px 16px; border-radius: 8px;
+    font-size: .88rem; font-weight: 600;
+    background: var(--utama); color: #fff;
+    transition: filter .15s, transform .05s;
+  }
+  .tombol:hover  { filter: brightness(1.1); }
+  .tombol:active { transform: scale(.97); }
+  .tombol:disabled { opacity: .45; cursor: not-allowed; }
+  .tombol.hijau  { background: var(--hijau); }
+  .tombol.kuning { background: var(--kuning); }
+  .tombol.merah  { background: #fff; color: var(--merah); border: 1.5px solid var(--merah); }
+  .tombol.kecil  { padding: 5px 10px; font-size: .78rem; border-radius: 6px; }
+
+  /* ============ TABEL ============ */
+  .tabel-wadah { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--garis); }
+  th {
+    background: #f8fafc; color: var(--teks-lembut);
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;
+  }
+  tr:hover td { background: #f8fafc; }
+  td.aksi { white-space: nowrap; }
+  td.aksi .tombol { margin-right: 5px; }
+
+  /* ============ BADGE ============ */
+  .badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 999px; font-size: .74rem; font-weight: 700;
+  }
+  .badge.cetak   { background: #e0f2fe; color: #0369a1; }
+  .badge.digital { background: #ede9fe; color: #6d28d9; }
+  .badge.dipinjam { background: #fef3c7; color: #b45309; }
+  .badge.kembali  { background: #d1fae5; color: #047857; }
+  .badge.stok-habis { background: #fee2e2; color: #b91c1c; }
+
+  /* ============ PAGINATION ============ */
+  .paginasi {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; flex-wrap: wrap; gap: 10px;
+  }
+  .paginasi .info { color: var(--teks-lembut); font-size: .85rem; }
+  .paginasi .tombol-grup { display: flex; gap: 8px; }
+
+  /* ============ FORM TAMBAH ============ */
+  details summary {
+    cursor: pointer; font-weight: 700; font-size: 1.05rem;
+    margin-bottom: 12px; user-select: none;
+  }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  form .penuh { grid-column: 1 / -1; }
+  form label { font-size: .8rem; font-weight: 600; color: var(--teks-lembut); display: block; margin-bottom: 4px; }
+  form input, form select { width: 100%; }
+  form .tombol { justify-self: start; margin-top: 4px; }
+
+  /* ============ TOAST ============ */
+  #toasts {
+    position: fixed; top: 18px; right: 18px; z-index: 50;
+    display: flex; flex-direction: column; gap: 10px; max-width: 360px;
+  }
+  .toast {
+    padding: 13px 16px; border-radius: 10px; color: #fff;
+    font-size: .88rem; box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    animation: masuk .25s ease;
+  }
+  .toast.sukses { background: var(--hijau); }
+  .toast.gagal  { background: var(--merah); }
+  .toast.info   { background: #334155; }
+  .toast.denda {
+    background: linear-gradient(135deg, #b45309, #d97706);
+    font-size: 1rem; font-weight: 700;
+  }
+  @keyframes masuk { from { transform: translateX(30px); opacity: 0; } }
+
+  /* ============ LAIN-LAIN ============ */
+  footer {
+    text-align: center; color: var(--teks-lembut);
+    font-size: .82rem; padding: 18px;
+  }
+  footer a { color: var(--utama); text-decoration: none; font-weight: 600; }
+  .kosong { text-align: center; color: var(--teks-lembut); padding: 26px !important; }
+  .knot { color: var(--teks-lembut); font-size: .78rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📚 Perpustakaan</h1>
+    <p id="subjudul">Antarmuka Web — REST API FastAPI + Docker</p>
+  </div>
+  <div class="pil-status" id="pilStatus">
+    <span class="titik"></span> <span id="teksStatus">Memeriksa server…</span>
+  </div>
+</header>
+
+<main>
+  <!-- ======== STATISTIK ======== -->
+  <div class="grid-stat" id="gridStat"></div>
+
+  <!-- ======== DAFTAR BUKU ======== -->
+  <section class="kartu">
+    <h2>📖 Koleksi Buku</h2>
+
+    <div class="kontrol">
+      <div style="flex:2; min-width:200px">
+        <label>Cari judul / penulis</label>
+        <input type="text" id="q" placeholder="misal: python, laskar, tere…">
+      </div>
+      <div>
+        <label>Jenis</label>
+        <select id="jenis">
+          <option value="">Semua</option>
+          <option value="cetak">Cetak</option>
+          <option value="digital">Digital</option>
+        </select>
+      </div>
+      <div>
+        <label>Urutkan</label>
+        <select id="urutkan">
+          <option value="id">ID</option>
+          <option value="judul">Judul</option>
+          <option value="penulis">Penulis</option>
+          <option value="tahun">Tahun</option>
+          <option value="stok">Stok</option>
+        </select>
+      </div>
+      <div>
+        <label>Arah</label>
+        <select id="arah">
+          <option value="naik">Naik ↑</option>
+          <option value="turun">Turun ↓</option>
+        </select>
+      </div>
+      <div>
+        <label>Per halaman</label>
+        <select id="perHalaman">
+          <option>5</option>
+          <option selected>10</option>
+          <option>20</option>
+        </select>
+      </div>
+      <div style="align-self:flex-end">
+        <button class="tombol" id="btnCari">🔍 Cari</button>
+      </div>
+    </div>
+
+    <div class="tabel-wadah">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Judul</th><th>Penulis</th><th>Tahun</th>
+            <th>Jenis</th><th>Stok</th><th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyBuku">
+          <tr><td colspan="7" class="kosong">Memuat data…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="paginasi">
+      <span class="info" id="infoPaginasi">–</span>
+      <div class="tombol-grup">
+        <button class="tombol kecil" id="btnSebelum">← Sebelumnya</button>
+        <button class="tombol kecil" id="btnSelanjutnya">Berikutnya →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TAMBAH BUKU + RIWAYAT ======== -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px">
+    <section class="kartu">
+      <details>
+        <summary>➕ Tambah Buku Baru</summary>
+        <form id="formTambah">
+          <div class="penuh">
+            <label>Judul *</label>
+            <input type="text" id="fJudul" placeholder="misal: OOP Itu Mudah">
+          </div>
+          <div class="penuh">
+            <label>Penulis *</label>
+            <input type="text" id="fPenulis" placeholder="misal: Rina Sari">
+          </div>
+          <div>
+            <label>Tahun *</label>
+            <input type="number" id="fTahun" value="2024" min="1900" max="2100">
+          </div>
+          <div>
+            <label>Stok *</label>
+            <input type="number" id="fStok" value="1" min="0">
+          </div>
+          <div>
+            <label>Jenis</label>
+            <select id="fJenis">
+              <option value="cetak">Cetak</option>
+              <option value="digital">Digital</option>
+            </select>
+          </div>
+          <div id="wadahRak">
+            <label>Lokasi rak (cetak)</label>
+            <input type="text" id="fRak" placeholder="misal: A1">
+          </div>
+          <div id="wadahFormat" style="display:none">
+            <label>Format file (digital)</label>
+            <select id="fFormat">
+              <option>PDF</option><option>EPUB</option>
+            </select>
+          </div>
+          <div class="penuh">
+            <button type="submit" class="tombol hijau">💾 Simpan Buku</button>
+          </div>
+        </form>
+      </details>
+    </section>
+
+    <section class="kartu">
+      <h2>🔄 Riwayat Transaksi</h2>
+      <div class="tabel-wadah">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Buku</th><th>Peminjam</th><th>Status</th><th>Denda</th></tr>
+          </thead>
+          <tbody id="tbodyRiwayat">
+            <tr><td colspan="5" class="kosong">Memuat…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toasts"></div>
+
+<footer>
+  REST API tersedia di endpoint yang sama:
+  <a href="/docs" target="_blank">/docs (Swagger)</a> ·
+  <a href="/api-info" target="_blank">/api-info</a> ·
+  <a href="/buku" target="_blank">/buku</a> ·
+  <a href="/health" target="_blank">/health</a>
+</footer>
+
+<script>
+/* ============================================================
+   ANTARMUKA WEB PERPUSTAKAAN
+   JavaScript murni (tanpa framework) — semua data diambil dari
+   REST API yang sama memakai fetch() dengan URL RELATIF, sehingga
+   bekerja di localhost:8000 maupun lewat proxy preview.
+   ============================================================ */
+"use strict";
+
+const $ = (pilih) => document.querySelector(pilih);
+const state = { halaman: 1 };
+
+/* ---------- util ---------- */
+function esc(teks) {
+  const div = document.createElement("div");
+  div.textContent = String(teks ?? "");
+  return div.innerHTML;
+}
+function rupiah(angka) {
+  return "Rp" + Number(angka || 0).toLocaleString("id-ID");
+}
+
+/* ---------- pembungkus fetch + penanganan error ---------- */
+async function panggil(url, opsi = {}) {
+  try {
+    const res = await fetch(url, opsi);
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* body bukan JSON */ }
+    if (!res.ok) {
+      let pesan = "HTTP " + res.status;
+      if (data && data.detail) {
+        if (typeof data.detail === "string") pesan = data.detail;
+        else if (Array.isArray(data.detail)) {
+          pesan = data.detail.map(d => d.msg).join("; ");
+        }
+      }
+      return { ok: false, status: res.status, pesan };
+    }
+    return { ok: true, status: res.status, data };
+  } catch (e) {
+    return { ok: false, status: 0,
+             pesan: "Server tidak dapat dihubungi — pastikan uvicorn berjalan." };
+  }
+}
+
+/* ---------- toast ---------- */
+function toast(pesan, jenis = "info", lama = 4500) {
+  const el = document.createElement("div");
+  el.className = "toast " + jenis;
+  el.textContent = pesan;
+  $("#toasts").appendChild(el);
+  setTimeout(() => el.remove(), lama);
+}
+
+/* ---------- status server ---------- */
+async function cekServer() {
+  const hasil = await panggil("/health");
+  const pil = $("#pilStatus"), teks = $("#teksStatus");
+  if (hasil.ok) {
+    pil.classList.remove("mati");
+    teks.textContent = `Server aktif · v${hasil.data.versi} · uptime ${hasil.data.uptime_detik}s`;
+    $("#subjudul").textContent = hasil.data.pesan + " — REST API FastAPI + Docker";
+  } else {
+    pil.classList.add("mati");
+    teks.textContent = "Server tidak terhubung";
+  }
+}
+
+/* ---------- statistik ---------- */
+async function muatStatistik() {
+  const hasil = await panggil("/statistik");
+  const wadah = $("#gridStat");
+  if (!hasil.ok) { wadah.innerHTML = ""; return; }
+  const s = hasil.data;
+  const kartu = [
+    ["📚", s.total_judul, "Total Judul"],
+    ["📦", s.total_stok_tersedia, "Stok Tersedia"],
+    ["🔄", s.transaksi_aktif, "Sedang Dipinjam"],
+    ["🧾", s.total_transaksi, "Total Transaksi"],
+  ];
+  wadah.innerHTML = kartu.map(([ikon, angka, label]) => `
+    <div class="stat">
+      <div class="angka">${ikon} ${angka}</div>
+      <div class="label">${label}</div>
+    </div>`).join("");
+}
+
+/* ---------- daftar buku ---------- */
+function queryBuku() {
+  const p = new URLSearchParams();
+  if ($("#q").value.trim())       p.set("q", $("#q").value.trim());
+  if ($("#jenis").value)          p.set("jenis", $("#jenis").value);
+  p.set("urutkan", $("#urutkan").value);
+  p.set("arah", $("#arah").value);
+  p.set("halaman", state.halaman);
+  p.set("jumlah_per_halaman", $("#perHalaman").value);
+  return p.toString();
+}
+
+async function muatBuku() {
+  const tbody = $("#tbodyBuku");
+  tbody.innerHTML = '<tr><td colspan="7" class="kosong">Memuat…</td></tr>';
+
+  const hasil = await panggil("/buku?" + queryBuku());
+  if (!hasil.ok) {
+    tbody.innerHTML =
+      `<tr><td colspan="7" class="kosong">⚠ ${esc(hasil.pesan)}</td></tr>`;
+    return;
+  }
+
+  const { data, meta } = hasil.data;
+  if (data.length === 0) {
+    tbody.innerHTML =
+      '<tr><td colspan="7" class="kosong">Tidak ada buku yang cocok 🤷</td></tr>';
+  } else {
+    tbody.innerHTML = data.map(b => `
+      <tr>
+        <td>${b.id}</td>
+        <td><strong>${esc(b.judul)}</strong><br>
+            <span class="knot">${b.jenis === "cetak"
+              ? "Rak " + esc(b.lokasi_rak)
+              : "Format " + esc(b.format_file)}</span></td>
+        <td>${esc(b.penulis)}</td>
+        <td>${b.tahun}</td>
+        <td><span class="badge ${b.jenis}">${b.jenis}</span></td>
+        <td>${b.stok === 0
+              ? '<span class="badge stok-habis">habis</span>'
+              : b.stok}</td>
+        <td class="aksi">
+          <button class="tombol kecil" data-aksi="pinjam"
+                  data-id="${b.id}" data-judul="${esc(b.judul)}"
+                  ${b.stok === 0 ? "disabled" : ""}>📖 Pinjam</button>
+          <button class="tombol kecil kuning" data-aksi="kembali"
+                  data-id="${b.id}" data-judul="${esc(b.judul)}">↩ Kembali</button>
+          <button class="tombol kecil merah" data-aksi="hapus"
+                  data-id="${b.id}" data-judul="${esc(b.judul)}">🗑</button>
+        </td>
+      </tr>`).join("");
+  }
+
+  $("#infoPaginasi").textContent =
+    `Halaman ${meta.halaman} dari ${meta.total_halaman} · total ${meta.total_data} buku`;
+  $("#btnSebelum").disabled = meta.halaman <= 1;
+  $("#btnSelanjutnya").disabled = meta.halaman >= meta.total_halaman;
+}
+
+/* ---------- aksi buku (delegasi event) ---------- */
+$("#tbodyBuku").addEventListener("click", async (e) => {
+  const tombol = e.target.closest("button[data-aksi]");
+  if (!tombol) return;
+  const { aksi, id, judul } = tombol.dataset;
+
+  if (aksi === "hapus") {
+    if (!confirm(`Hapus buku "${judul}"?`)) return;
+    const hasil = await panggil("/buku/" + id, { method: "DELETE" });
+    hasil.ok ? toast(hasil.data.pesan, "sukses")
+             : toast(hasil.pesan, "gagal");
+    muatSemua();
+
+  } else if (aksi === "pinjam") {
+    const nama = prompt(`Siapa nama peminjam untuk "${judul}"?`);
+    if (nama === null) return;                       // dibatalkan
+    const hasil = await panggil(`/buku/${id}/pinjam`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nama_peminjam: nama }),
+    });
+    hasil.ok ? toast(`✅ "${judul}" dipinjam oleh ${nama.trim()}`, "sukses")
+             : toast(hasil.pesan, "gagal");
+    muatSemua();
+
+  } else if (aksi === "kembali") {
+    const nama = prompt(`Siapa yang mengembalikan "${judul}"?`);
+    if (nama === null) return;
+    const hasil = await panggil(`/buku/${id}/kembali`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nama_peminjam: nama }),
+    });
+    if (hasil.ok) {
+      const denda = hasil.data.data.denda_rp || 0;
+      if (denda > 0) {
+        toast(`⏰ Telat ${hasil.data.data.hari_terlambat} hari → DENDA ${rupiah(denda)}`,
+              "denda", 7000);
+      } else {
+        toast(`✅ "${judul}" dikembalikan tepat waktu, tanpa denda 🎉`, "sukses");
+      }
+    } else {
+      toast(hasil.pesan, "gagal");      // mis. 404 tanpa transaksi aktif
+    }
+    muatSemua();
+  }
+});
+
+/* ---------- riwayat ---------- */
+async function muatRiwayat() {
+  const tbody = $("#tbodyRiwayat");
+  const hasil = await panggil("/riwayat");
+  if (!hasil.ok) {
+    tbody.innerHTML = `<tr><td colspan="5" class="kosong">⚠ ${esc(hasil.pesan)}</td></tr>`;
+    return;
+  }
+  const data = hasil.data.data;
+  if (data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="kosong">Belum ada transaksi</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.slice().reverse().map(t => `
+    <tr>
+      <td>${t.id_transaksi}</td>
+      <td><strong>${esc(t.judul)}</strong><br><span class="knot">${esc(t.tanggal_pinjam)}</span></td>
+      <td>${esc(t.peminjam)}</td>
+      <td><span class="badge ${t.status}">${t.status}</span></td>
+      <td>${t.denda_rp ? "<strong>" + rupiah(t.denda_rp) + "</strong>" : "–"}</td>
+    </tr>`).join("");
+}
+
+function muatSemua() {
+  muatBuku();
+  muatStatistik();
+  muatRiwayat();
+}
+
+/* ---------- form tambah ---------- */
+$("#fJenis").addEventListener("change", () => {
+  const digital = $("#fJenis").value === "digital";
+  $("#wadahRak").style.display    = digital ? "none" : "";
+  $("#wadahFormat").style.display = digital ? "" : "none";
+});
+
+$("#formTambah").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const jenis = $("#fJenis").value;
+  const payload = {
+    judul:   $("#fJudul").value,
+    penulis: $("#fPenulis").value,
+    tahun:   parseInt($("#fTahun").value, 10),
+    stok:    parseInt($("#fStok").value, 10),
+    jenis:   jenis,
+  };
+  if (jenis === "cetak")  payload.lokasi_rak  = $("#fRak").value || "-";
+  if (jenis === "digital") payload.format_file = $("#fFormat").value;
+
+  const hasil = await panggil("/buku", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (hasil.ok) {
+    toast(`✅ Buku "${payload.judul}" ditambahkan (id ${hasil.data.data.id})`, "sukses");
+    $("#formTambah").reset();
+    $("#fTahun").value = 2024;
+    $("#fStok").value = 1;
+    muatSemua();
+  } else {
+    toast(hasil.pesan, "gagal", 6000);   // 400/422 dari API ditampilkan rapi
+  }
+});
+
+/* ---------- kontrol daftar ---------- */
+$("#btnCari").addEventListener("click", () => { state.halaman = 1; muatBuku(); });
+$("#q").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { state.halaman = 1; muatBuku(); }
+});
+["#jenis", "#urutkan", "#arah", "#perHalaman"].forEach(sel => {
+  $(sel).addEventListener("change", () => { state.halaman = 1; muatBuku(); });
+});
+$("#btnSebelum").addEventListener("click", () => { state.halaman--; muatBuku(); });
+$("#btnSelanjutnya").addEventListener("click", () => { state.halaman++; muatBuku(); });
+
+/* ---------- mulai ---------- */
+muatSemua();
+cekServer();
+setInterval(cekServer, 30000);   // status server diperbarui tiap 30 detik
+</script>
+</body>
+</html>
