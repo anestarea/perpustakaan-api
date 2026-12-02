@@ -1,6 +1,6 @@
 # 📚 API Perpustakaan — Edisi Expert
 
-![CI](https://github.com/USERNAME/perpustakaan-api/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Anestarea/perpustakaan-api/actions/workflows/ci.yml/badge.svg)
 
 Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API, dan Containerization (Docker)**
 
@@ -12,12 +12,12 @@ Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API
 | **NIM** | `[2371020054]` |
 | **Kelas** | `[7D]` |
 
-- **Repositori GitHub:** `https://github.com/anestarea/perpustakaan-api2` 
+- **Repositori GitHub:** `https://github.com/anestarea/perpustakaan-api` 
 - **Video Tutorial (Google Drive):** `[TEMPEL LINK VIDEO DI SINI]`
 
 ---
 
-## 📖 Deskripsi Aplikasi
+##  Deskripsi Aplikasi
 
 REST API untuk mengelola perpustakaan sederhana: menambah/mengubah/menghapus buku,
 meminjam, mengembalikan dengan **perhitungan denda keterlambatan otomatis**, pencarian,
@@ -111,7 +111,7 @@ perpustakaan-api/
 └── README.md
 ```
 
-## 🚀 Cara Menjalankan
+##  Cara Menjalankan
 
 ### Cara 1 — Tanpa Docker (development)
 
