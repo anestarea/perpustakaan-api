@@ -8,11 +8,11 @@ Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API
 
 | | |
 |---|---|
-| **Nama** | `[ANESTA REA PRATAMA PUTRI]` |
-| **NIM** | `[2371020054]` |
-| **Kelas** | `[7D]` |
+| **Nama** | `ANESTA REA PRATAMA PUTRI` |
+| **NIM** | `2371020054` |
+| **Kelas** | `7D` |
 
-- **Repositori GitHub:** `https://github.com/anestarea/perpustakaan-api` 
+- - **Repositori GitHub:** [github.com/anestarea/perpustakaan-api](https://github.com/anestarea/perpustakaan-api) 
 - **Video Tutorial (Google Drive):** `[TEMPEL LINK VIDEO DI SINI]`
 
 ---
