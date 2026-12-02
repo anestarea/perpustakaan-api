@@ -4,7 +4,7 @@
 
 Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API, dan Containerization (Docker)**
 
-## 👤 Identitas Mahasiswa
+##  Identitas Mahasiswa
 
 | | |
 |---|---|
@@ -12,8 +12,8 @@ Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API
 | **NIM** | `2371020054` |
 | **Kelas** | `7D` |
 
-- - **Repositori GitHub:** [github.com/anestarea/perpustakaan-api](https://github.com/anestarea/perpustakaan-api) 
-- **Video Tutorial (Google Drive):** `[TEMPEL LINK VIDEO DI SINI]`
+- Gudang GitHub: [github.com/anestarea/perpustakaan-api](https://github.com/anestarea/perpustakaan-api)
+- Tutorial Video (Google Drive): [TEMPEL LINK VIDEO DI SINI]
 
 ---
 
@@ -33,7 +33,7 @@ filter, sorting, pagination, dan statistik koleksi.
 > **Catatan:** data disimpan **in-memory** (list & dict) sesuai ketentuan tugas,
 > sehingga data kembali ke data contoh setiap kali aplikasi/container di-restart.
 
-## ⭐ Fitur Level Expert
+##  Fitur Level Expert
 
 | Fitur | Lokasi / Bukti |
 |---|---|
@@ -49,7 +49,7 @@ filter, sorting, pagination, dan statistik koleksi.
 | **Health check + uptime** | `GET /health` (dipakai `HEALTHCHECK` Docker) |
 | **Docker multi-stage + non-root user** | `Dockerfile` — image kecil & aman |
 
-## 🛠 Teknologi
+##  Teknologi
 
 - **Python 3.12** + **FastAPI** + **Uvicorn** + **Pydantic**
 - **pytest** untuk automated testing
@@ -57,7 +57,7 @@ filter, sorting, pagination, dan statistik koleksi.
 - **Docker** multi-stage build
 - Penyimpanan sementara: `dict` (koleksi) & `list` (riwayat transaksi)
 
-## 🏗 Arsitektur
+##  Arsitektur
 
 ```
   CLIENT (browser / Postman / aplikasi lain)
@@ -81,7 +81,7 @@ filter, sorting, pagination, dan statistik koleksi.
   CLIENT
 ```
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 perpustakaan-api/
@@ -146,7 +146,7 @@ pytest -v          # hasil: 48 passed
 
 Test juga berjalan OTOMATIS di GitHub Actions setiap kali push (lihat badge CI).
 
-## 📡 Dokumentasi Endpoint
+## Dokumentasi Endpoint
 
 | Method | Endpoint | Keterangan | Sukses | Error |
 |---|---|---|---|---|
@@ -188,7 +188,7 @@ GET /buku?halaman=2&jumlah_per_halaman=2&urutkan=tahun&arah=turun
 | Pinjam saat stok 0 | 409 | `{"detail": "Stok buku '...' habis, tidak bisa dipinjam"}` |
 | Error tak terduga | 500 | `{"detail": "Terjadi kesalahan internal..."}` (tanpa stack trace) |
 
-## 🧩 Peta Ketentuan Tugas → Lokasi Kode
+## Peta Ketentuan Tugas → Lokasi Kode
 
 | Ketentuan | Implementasi |
 |---|---|
@@ -206,7 +206,7 @@ GET /buku?halaman=2&jumlah_per_halaman=2&urutkan=tahun&arah=turun
 | docker-compose.yml | `docker-compose.yml` dengan environment & healthcheck (nilai tambah) |
 | Commit bertahap | 12+ commit dengan pesan deskriptif (lihat tab Commits) |
 
-## 🎥 Video Tutorial
+##  Video Tutorial
 
 Video demonstrasi (10–15 menit) tersedia di Google Drive:
 **`[TEMPEL LINK DI SINI — akses "Anyone with the link"]`**
