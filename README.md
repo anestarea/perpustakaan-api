@@ -13,7 +13,7 @@ Proyek Tugas Terstruktur: **Implementasi Fundamental Pemrograman, Arsitektur API
 | **Kelas** | `7D` |
 
 - Gudang GitHub: [github.com/anestarea/perpustakaan-api](https://github.com/anestarea/perpustakaan-api)
-- Tutorial Video (Google Drive): [(https://drive.google.com/drive/folders/1GHR9P58RQdoHirooM5S6besP1JHbhEJK)]
+- Tutorial Video (Google Drive): (https://drive.google.com/drive/folders/1q5UUnSLAiMzssugUdVoEniO6Z6tWPg5G)
 
 ---
 
